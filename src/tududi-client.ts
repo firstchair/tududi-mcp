@@ -48,7 +48,7 @@ export class TududuClient {
 
   private async login(email: string, password: string): Promise<void> {
     try {
-      const response = await this.client.post('/api/login', {
+      const response = await this.client.post('/api/v1/login', {
         email,
         password,
       });
@@ -70,7 +70,7 @@ export class TududuClient {
 
   // Task operations
   async listTasks(): Promise<TududuTask[]> {
-    const response = await this.client.get<TududuTask[]>('/api/tasks');
+    const response = await this.client.get<TududuTask[]>('/api/v1/tasks');
     return response.data;
   }
 
@@ -80,7 +80,7 @@ export class TududuClient {
   }
 
   async createTask(input: CreateTaskInput): Promise<TududuTask> {
-    const response = await this.client.post<TududuTask>('/api/task', {
+    const response = await this.client.post<TududuTask>('/api/v1/task', {
       name: input.title,
       description: input.description,
       project_id: input.projectId,
@@ -113,7 +113,7 @@ export class TududuClient {
   }
 
   async searchTasks(params: SearchTasksParams): Promise<TududuTask[]> {
-    const response = await this.client.get<TududuTask[]>('/api/tasks', {
+    const response = await this.client.get<TududuTask[]>('/api/v1/tasks', {
       params,
     });
     return response.data;
@@ -121,7 +121,7 @@ export class TududuClient {
 
   // Project operations
   async listProjects(): Promise<TududuProject[]> {
-    const response = await this.client.get<TududuProject[]>('/api/projects');
+    const response = await this.client.get<TududuProject[]>('/api/v1/projects');
     return response.data;
   }
 
@@ -131,13 +131,13 @@ export class TududuClient {
   }
 
   async createProject(input: CreateProjectInput): Promise<TududuProject> {
-    const response = await this.client.post<TududuProject>('/api/project', input);
+    const response = await this.client.post<TududuProject>('/api/v1/project', input);
     return response.data;
   }
 
   // Area operations
   async listAreas(): Promise<TududuArea[]> {
-    const response = await this.client.get<TududuArea[]>('/api/areas');
+    const response = await this.client.get<TududuArea[]>('/api/v1/areas');
     return response.data;
   }
 
@@ -147,7 +147,7 @@ export class TududuClient {
   }
 
   async createArea(input: CreateAreaInput): Promise<TududuArea> {
-    const response = await this.client.post<TududuArea>('/api/areas', input);
+    const response = await this.client.post<TududuArea>('/api/v1/areas', input);
     return response.data;
   }
 }
