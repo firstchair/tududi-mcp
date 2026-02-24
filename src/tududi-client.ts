@@ -75,7 +75,7 @@ export class TududuClient {
   }
 
   async getTask(uid: string): Promise<TududuTask> {
-    const response = await this.client.get<TududuTask>(`/api/task/${uid}`);
+    const response = await this.client.get<TududuTask>(`/api/v1/task/${uid}`);
     return response.data;
   }
 
@@ -100,12 +100,12 @@ export class TududuClient {
     if (input.dueDate !== undefined) payload.due_date = input.dueDate;
     if (input.priority !== undefined) payload.priority = input.priority;
     if (input.tags !== undefined) payload.tags = input.tags;
-    const response = await this.client.patch<TududuTask>(`/api/task/${uid}`, payload);
+    const response = await this.client.patch<TududuTask>(`/api/v1/task/${uid}`, payload);
     return response.data;
   }
 
   async deleteTask(uid: string): Promise<void> {
-    await this.client.delete(`/api/task/${uid}`);
+    await this.client.delete(`/api/v1/task/${uid}`);
   }
 
   async completeTask(uid: string): Promise<TududuTask> {
@@ -126,7 +126,7 @@ export class TududuClient {
   }
 
   async getProject(id: string): Promise<TududuProject> {
-    const response = await this.client.get<TududuProject>(`/api/projects/${id}`);
+    const response = await this.client.get<TududuProject>(`/api/v1/projects/${id}`);
     return response.data;
   }
 
@@ -142,7 +142,7 @@ export class TududuClient {
   }
 
   async getArea(id: string): Promise<TududuArea> {
-    const response = await this.client.get<TududuArea>(`/api/areas/${id}`);
+    const response = await this.client.get<TududuArea>(`/api/v1/areas/${id}`);
     return response.data;
   }
 
