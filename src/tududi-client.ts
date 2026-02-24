@@ -150,4 +150,13 @@ export class TududuClient {
     const response = await this.client.post<TududuArea>('/api/v1/areas', input);
     return response.data;
   }
+
+  // Inbox operations
+  async createInboxItem(content: string): Promise<Record<string, unknown>> {
+    const response = await this.client.post('/api/v1/inbox', {
+      content,
+      source: 'mcp',
+    });
+    return response.data;
+  }
 }

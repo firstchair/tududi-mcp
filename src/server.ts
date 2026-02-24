@@ -174,6 +174,20 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
         },
       },
       {
+        name: 'tududi_create_inbox_item',
+        description: 'Add an item to the Tududi Inbox for later triage',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            content: {
+              type: 'string',
+              description: 'The text content of the inbox item',
+            },
+          },
+          required: ['content'],
+        },
+      },
+      {
         name: 'tududi_search_tasks',
         description: 'Search tasks with filters',
         inputSchema: {
@@ -307,6 +321,19 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
             {
               type: 'text',
               text: JSON.stringify(areas, null, 2),
+            },
+          ],
+        };
+      }
+
+      case 'tududi_create_inbox_item': {
+        const { content } = args as any;
+        const item = await tududuClient.createInboxItem(content);
+        return {
+          content: [
+            {
+              type: 'text',
+              text: `Inbox item created successfully:\n${JSON.stringify(item, null, 2)}`,
             },
           ],
         };
