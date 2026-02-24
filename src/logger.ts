@@ -1,6 +1,6 @@
 import pino from 'pino';
 
-// Use pino-pretty only in development, plain JSON in production
+// Always log to stderr to avoid interfering with stdio MCP transport on stdout
 const isDevelopment = process.env.NODE_ENV !== 'production';
 
 export const logger = pino(
@@ -13,10 +13,12 @@ export const logger = pino(
             colorize: true,
             translateTime: 'HH:MM:ss',
             ignore: 'pid,hostname',
+            destination: 2, // stderr
           },
         },
       }
     : {
         level: process.env.LOG_LEVEL || 'info',
-      }
+      },
+  isDevelopment ? undefined : pino.destination(2) // stderr
 );
